@@ -25,7 +25,7 @@ import os
 PREFIX = "fix: "
 VERB = "revert"
 DAY = "friday"
-TIME = "16:40"
+TIME = "16:58"
 CAUSE = "deploy"
 FIXED = "checkout restored"
 
@@ -63,6 +63,9 @@ def main():
     assert subject == subject.lower(), "subject must stay lowercase"
     assert subject.split(" ")[0] == VERB, "imperative verb must lead"
     assert DAY in entry and TIME in entry, "friday/time anchors missing"
+    # 16:58 is two minutes before the 5 PM deadline: the deploy
+    # time itself carries the panic, at no extra character cost.
+    assert TIME.startswith("16:5"), "time anchor must sit at 5 PM's edge"
     assert "restored" in entry, "fixed state must be explicit"
     assert len(entry.split(" ")) <= 8, "subject has grown filler words"
     assert len(entry) < 57, "v2 must stay sharper than the v1 line"
